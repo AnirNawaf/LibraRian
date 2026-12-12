@@ -40,7 +40,7 @@ export default function AllBooks() {
     <div className="grid md:grid-cols-4 gap-6 p-6">
 
       <aside className="space-y-3">
-        {["All", "Story", "Tech", "Science", "Reedlist"].map((cat) => (
+        {["All", "Story", "Tech", "Science", "Islamic", "History", "Hadith", "Quran", "Motivation", "Reedlist"].map((cat) => (
           <button key={cat} onClick={() => setCategory(cat)} className="btn w-full  cursor-pointer transition hover:scale-120 " >
             {cat}
           </button>
