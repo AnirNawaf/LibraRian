@@ -1,10 +1,11 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import books from "@/data/books.json";
+import { useBooks } from "@/lib/books";
 import Link from "next/link";
 
 export default function AllBooks() {
+  const books = useBooks();
   const [search, setSearch] = useState("");
   const [category, setCategory] = useState("All");
   const [readList, setReadList] = useState([]);
