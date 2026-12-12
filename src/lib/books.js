@@ -13,24 +13,24 @@ const BOOKS_API_URL =
 export function useBooks() {
   const [books, setBooks] = useState(fallbackBooks);
 
-  useEffect(() => {
-    let cancelled = false;
+    useEffect(() => {
+      let cancelled = false;
 
-    fetch(BOOKS_API_URL)
-      .then((res) => res.json())
-      .then((data) => {
-        if (!cancelled && Array.isArray(data.books) && data.books.length > 0) {
-          setBooks(data.books);
-        }
-      })
-      .catch(() => {
-        // Keep the fallback books from books.json.
-      });
+      fetch(BOOKS_API_URL)
+        .then((res) => res.json())
+        .then((data) => {
+          if (!cancelled && Array.isArray(data.books) && data.books.length > 0) {
+            setBooks(data.books);
+          }
+        })
+        .catch(() => {
+          // Keep the fallback books from books.json.
+        });
 
-    return () => {
-      cancelled = true;
-    };
-  }, []);
+      return () => {
+        cancelled = true;
+      };
+    }, []);
 
   return books;
 }
