@@ -1,18 +1,22 @@
 "use client";
 
-import books from "@/data/books.json";
+import { useBooks } from "@/lib/books";
 import Link from "next/link";
 import { useParams } from "next/navigation";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import toast from "react-hot-toast";
 
 export default function BookDetails() {
+  const books = useBooks();
   const params = useParams();
   const id = params.id;
 
   const book = books.find((item) => String(item.id) === String(id));
 
   const [quantity, setQuantity] = useState(book?.available_quantity || 0);
+  useEffect(() => {
+    setQuantity(book?.available_quantity || 0);
+  }, [book?.id, book?.available_quantity]);
 
   if (!book) {
     return (
