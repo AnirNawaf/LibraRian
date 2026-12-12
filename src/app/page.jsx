@@ -1,12 +1,13 @@
 "use client";
 
-import books from "@/data/books.json";
+import { useBooks } from "@/lib/books";
 import Link from "next/link";
 import { useState } from "react";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faArrowRight } from "@fortawesome/free-solid-svg-icons";
 
 export default function Home() {
+  const books = useBooks();
   const featuredBooks = books.slice(0, 4);
 
   const [search, setSearch] = useState("");
